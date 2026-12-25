@@ -9,11 +9,19 @@ import usersRoutes from './routes/users.js';
 import authRoutes from './routes/auth.js';
 import contactsRoutes from './routes/contacts.js';
 
-// Connect Database
-connectDB();
-
 // Init Middleware
 app.use(express.json({ extended: false }));
+
+// Make sure the database is connected before handling an API request
+app.use('/api', async (req, res, next) => {
+  try {
+    await connectDB();
+    next();
+  } catch (error) {
+    console.error(error.message);
+    res.status(503).json({ msg: 'Database unavailable, please try again' });
+  }
+});
 
 //Define routes
 app.use('/api/users', usersRoutes);
@@ -30,4 +38,13 @@ if (process.env.NODE_ENV === 'production') {
   );
 }
 
-app.listen(PORT, () => console.log(`Server started running on port ${PORT}`));
+// On Vercel, api/index.js uses the exported app instead of a running server
+if (!process.env.VERCEL) {
+  connectDB().catch((error) => {
+    console.log(error.message);
+    process.exit(1);
+  });
+  app.listen(PORT, () => console.log(`Server started running on port ${PORT}`));
+}
+
+export default app;
