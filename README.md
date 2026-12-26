@@ -16,7 +16,7 @@
 
 ## Live Demo
 
-[Live Demo Link](https://mighty-stream-12623.herokuapp.com)
+[Live Demo Link](https://cosmel-contact-keeper.vercel.app)
 
 ## Getting Started
 
