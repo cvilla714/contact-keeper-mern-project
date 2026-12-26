@@ -39,6 +39,14 @@
 
 **Once you have gone through the process of installing the code you now run this command from the terminal `npm run dev` this will start the app and a new window will open in your browser with the app ready to be use**
 
+### Environment variables
+
+**Copy `.env.example` to `.env` and fill in the values**
+
+### Deploy to Vercel
+
+**Import the repository in Vercel and add `MY_MONGO_URI`, `MONGO_DB_NAME` and `JWT_SECRET` as environment variables. The build settings are already in `vercel.json`**
+
 ## Authors
 
 👤 **Cosmel Villalobos**

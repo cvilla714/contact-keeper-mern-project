@@ -10,7 +10,10 @@
     "client": "npm start --prefix client",
     "client-install": "npm install --prefix client",
     "dev": "concurrently  \"npm run server\" \"npm run client\"",
-    "heroku-postbuild":"npm install --prefix client && npm run build --prefix client"
+    "build": "NODE_OPTIONS=--openssl-legacy-provider npm run build --prefix client"
+  },
+  "engines": {
+    "node": "22.x"
   },
   "author": "Cosmel Villalobos",
   "license": "ISC",
